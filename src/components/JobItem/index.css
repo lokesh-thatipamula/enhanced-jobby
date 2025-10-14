@@ -1,0 +1,50 @@
+.each-job {
+  background-color: gray;
+  padding: 2vw;
+  border-radius: 8px;
+  margin: 2vw 0 2vw 0;
+}
+
+.first-line {
+  display: flex;
+  align-items: center;
+}
+
+.second-line {
+  display: flex;
+  justify-content: space-between;
+}
+
+.location-and-employment {
+  display: flex;
+  align-items: center;
+}
+
+.company-logo {
+  width: 90px;
+  margin-right: 2vw;
+}
+
+.d-flex {
+  display: flex;
+  align-items: center;
+  margin-right: 2vw;
+}
+
+.title {
+  font-size: 20px;
+}
+
+.star-icon {
+  color: gold;
+  margin-right: 4px;
+}
+
+.icon {
+  margin-right: 4px;
+}
+
+.item-link {
+  text-decoration: none;
+  color: #fff;
+}

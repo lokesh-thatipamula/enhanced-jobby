@@ -1,0 +1,26 @@
+nav {
+  height: 15vh;
+  padding: 2vw 5vw 2vw 5vw;
+  background-color: gray;
+}
+
+.header-bg {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+}
+
+.link-items {
+  width: 10vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 500;
+}

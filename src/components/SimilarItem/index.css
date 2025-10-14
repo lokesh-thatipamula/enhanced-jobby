@@ -1,0 +1,22 @@
+.similar-jobs {
+  padding: 0 5vw 0 5vw;
+}
+
+.each-similar {
+  background-color: gray;
+  color: #fff;
+  border-radius: 8px;
+  width: 35%;
+  padding: 2vw;
+  margin: 2vw;
+}
+
+.j-c-sb {
+  justify-content: space-between;
+}
+
+@media (max-width: 767px) {
+  .each-similar {
+    width: 90vw;
+  }
+}
