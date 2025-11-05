@@ -8,6 +8,7 @@ import Header from '../Header'
 import CheckboxItem from '../CheckboxItem'
 import JobItem from '../JobItem'
 import RadioItem from '../RadioItem'
+import LocationItem from '../LocationItem'
 
 import './index.css'
 
@@ -37,6 +38,29 @@ const employmentTypesList = [
   },
 ]
 
+const locationsList = [
+  {
+    label: 'Hyderabad',
+    locationId: 'HYDERABAD',
+  },
+  {
+    label: 'Bangalore',
+    locationId: 'BANGALORE',
+  },
+  {
+    label: 'Chennai',
+    locationId: 'CHENNAI',
+  },
+  {
+    label: 'Delhi',
+    locationId: 'DELHI',
+  },
+  {
+    label: 'Mumbai',
+    locationId: 'MUMBAI',
+  },
+]
+
 const salaryRangesList = [
   {
     salaryRangeId: '1000000',
@@ -63,6 +87,7 @@ class Jobs extends Component {
     searchInput: '',
     jobType: [],
     packageRange: '',
+    jobLocations: [],
     apiStatus: apiStatusConstant.initial,
     profileApiStatus: apiStatusConstant.initial,
   }
@@ -90,6 +115,19 @@ class Jobs extends Component {
     } else {
       jobType.push(id)
       this.setState({jobType}, this.getRelatedJobs)
+    }
+  }
+
+  addTheLocation = id => {
+    const {jobLocations} = this.state
+    if (jobLocations.includes(id)) {
+      this.setState(
+        {jobLocations: jobLocations.filter(each => each !== id)},
+        this.getRelatedJobs,
+      )
+    } else {
+      jobLocations.push(id)
+      this.setState({jobLocations}, this.getRelatedJobs)
     }
   }
 
@@ -140,12 +178,16 @@ class Jobs extends Component {
 
   getRelatedJobs = async () => {
     this.setState({apiStatus: apiStatusConstant.inProgress})
-    const {searchInput, packageRange, jobType} = this.state
+    const {searchInput, packageRange, jobType, jobLocations} = this.state
 
     const token = Cookies.get('jwt_token')
     const jobsApiUrl = `https://apis.ccbp.in/jobs?employment_type=${jobType.join(
       ',',
-    )}&minimum_package=${packageRange}&search=${searchInput}`
+    )}&minimum_package=${packageRange}&search=${searchInput}&location=${jobLocations.join(
+      ',',
+    )}`
+
+    console.log(jobsApiUrl)
     const options = {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -244,6 +286,17 @@ class Jobs extends Component {
                   key={each.salaryRangeId}
                   radioDetails={each}
                   changeRadio={this.changeRadio}
+                />
+              ))}
+            </ul>
+            <hr className="line" />
+            <h1 className="filter-heading">Location</h1>
+            <ul>
+              {locationsList.map(each => (
+                <LocationItem
+                  key={each.locationId}
+                  locationDetails={each}
+                  addTheLocation={this.addTheLocation}
                 />
               ))}
             </ul>
